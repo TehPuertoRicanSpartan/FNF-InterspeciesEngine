@@ -23,7 +23,13 @@ function PlayState:create()
     self.playerStrumline = PlaceholderStrumline(PlayState.SONG, "player")
 
     self.opponentStrumline.x = 96
+    self.opponentStrumline.keys = {}
     self.playerStrumline.x = (FlxG.width / 2) + 96
+
+    self.strumLines = {
+        self.playerStrumline,
+        self.opponentStrumline
+    }
 
     PlayState.super.create()
     self.script:call("createPost")
@@ -32,6 +38,10 @@ end
 local cameraZoom = 1
 
 function PlayState:update(dt)
+    for _, strumLine in pairs(self.strumLines) do
+        strumLine:update(dt)
+    end
+
     if love.keyboard.isDown("space") then
         FlxG.switchState(require "funkin.states.TestState")
     end

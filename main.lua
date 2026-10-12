@@ -1,6 +1,9 @@
-require "lib.overrides"
+require "src.overrides.overrides"
+require "src.overrides.mathOverrides"
+require "src.overrides.stringOverrides"
+require "src.overrides.tableOverrides"
 
-class = require "lib.30log"
+_G.class = require "lib.30log"
 
 _G.funkin = require "funkin"
 

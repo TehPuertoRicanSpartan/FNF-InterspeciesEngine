@@ -1,6 +1,7 @@
 local FlxStringUtil = require "interspecies-flixel.util.FlxStringUtil"
 local Paths = require "funkin.backend.util.Paths"
 
+---@class FunkinFPSCounter : class
 local FPSCounter = class()
 
 local memoryPeak = 0

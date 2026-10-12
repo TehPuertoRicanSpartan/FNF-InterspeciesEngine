@@ -5,14 +5,18 @@ local FlxGame = require "interspecies-flixel.FlxGame"
 local PlayState = require "funkin.states.PlayState"
 local ChartParser = require "funkin.backend.chartparser.ChartParser"
 
+---@class Funkin
 local funkin = {}
 
 _G.Flags = require "funkin.backend.Flags"
 _G.Paths = require "funkin.backend.util.Paths"
 
+
+---@type FunkinFPSCounter
 funkin.fpsCounter = FPSCounter()
 funkin.scriptConsole = ScriptConsole()
 
+---@type FlxGame
 local game
 
 function funkin.load()
@@ -24,6 +28,8 @@ function funkin.load()
     end
 
 	PlayState.SONG = ChartParser.parseSong("monster", "hard")
+
+	
     game = FlxGame(1280, 720, PlayState())
 	game.enableScissor = (love.system.getOS() ~= "Android" or love.system.getOS() ~= "iOS")
 	table.insert(game.children, funkin.scriptConsole)
