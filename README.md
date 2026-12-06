@@ -1,7 +1,9 @@
+# <p align="center">Friday Night Funkin': Interspecies Engine</p>
 <div align="center">
-# Friday Night Funkin': Interspecies Engine
 A Friday Night Funkin' engine that ports the last version before V-Slice (v0.2.8) and its HaxeFlixel version (v4.9.0) to [LÖVE 11.5](https://love2d.org) and adapts it to the engine's vision.
+</div>
 
+<div align="center">
 [![](https://dcbadge.limes.pink/api/server/https://discord.gg/yJseTAH4fs)](https://discord.gg/yJseTAH4fs)
 </div>
 
