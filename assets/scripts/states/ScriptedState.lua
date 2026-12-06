@@ -20,7 +20,7 @@ function ScriptedState:draw()
 
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.setFont(self.font)
-    love.graphics.print("literally a softcoded state", 50, 50)
+    love.graphics.print("literally a softcoded state\ntesting the scripting system", 50, 50)
 end
 
 return ScriptedState
