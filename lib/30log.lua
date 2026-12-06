@@ -71,12 +71,12 @@ local function getter_index(self, k)
 	return rawget(self, k) or c[k]
 end
 
+-- todo: this function doesn't seem to work when explicitly setting the values. see what's up with that.
 local function setter_newindex(self, k, v)
 	local c = getmetatable(self)
 
 	local set = rawget(self, "set_" .. k) or c["set_" .. k]
 	if set ~= nil and type(set) == "function" then
-		-- todo: debug this function and fix it bcz it's not working well apparently
 		return set(self, v)
 	end
 	return rawset(self, k, v)

@@ -13,10 +13,11 @@ function PlayState:init()
     PlayState.super.init(self)
     self.conductor:mapBPMChanges(PlayState.SONG.meta.times)
     self.conductor.songPosition = self.conductor.crochet * -5
+    print(PlayState.SONG.meta.title)
 end
 
 function PlayState:create()
-    self.script = Script(Paths.getFile("scripts/test.lua"))
+    self.script = Script(Paths.getFile("scripts/gameplay/test.lua"))
     self.script:call("create")
 
     self.opponentStrumline = PlaceholderStrumline(PlayState.SONG, "opponent")
@@ -59,6 +60,8 @@ function PlayState:update(dt)
 end
 
 function PlayState:draw()
+    self.script:call("draw")
+
     love.graphics.print("bpm: " .. self.conductor.bpm .. "\ncurStep: " .. self.curStep .. " / curBeat: " .. self.curBeat .. " / curSection: " .. self.curSection, 5, 5)
 
     love.graphics.scale(cameraZoom, cameraZoom)
@@ -69,6 +72,8 @@ function PlayState:draw()
         love.graphics.setColor(0, 1, 1)
         self.playerStrumline:draw()
     love.graphics.pop()
+
+    self.script:call("drawPost")
 end
 
 function PlayState:stepHit()

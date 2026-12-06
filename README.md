@@ -1,6 +1,8 @@
 # Friday Night Funkin': Interspecies Engine
 A Friday Night Funkin' engine that ports the last version before V-Slice (v0.2.8) and its HaxeFlixel version (v4.9.0) to [LÖVE 11.5](https://love2d.org) and adapts it to the engine's vision.
 
+[![](https://dcbadge.limes.pink/api/server/https://discord.gg/yJseTAH4fs)](https://discord.gg/yJseTAH4fs)
+
 ## Features
 
 *This engine does not and will not contain any V-Slice content or behavior in the engine, but its modding features may be implemented in the engine, as long as they are not contradictory to the engine's vision.* Those features include:
@@ -13,7 +15,7 @@ A Friday Night Funkin' engine that ports the last version before V-Slice (v0.2.8
 Other planned features are:
 
 - Scripting system
-  - Lua API will not rely on Reflect functions
+  - Lua API will not rely on Psych Engine style API
 - Modding system
   - `mods/`: One mod at a time
   - `addons/`: Multiple can be enabled
@@ -21,10 +23,11 @@ Other planned features are:
 - ArrowVortex-like chart editor
   - Import from other engines
     - Vanilla (<= v0.2.8)
-    - Psych Engine
-    - FPS Plus
-    - Andromeda Engine
+      - Psych Engine (complete with v0.4 event support and v1.0 lanes support)
+      - FPS Plus
+      - Andromeda Engine
     - Codename Engine
+  - Yes, proper mouse support is included
 
 ## Libraries
 - [30log](https://github.com/Yonaba/30log/blob/master/30log-clean.lua)\*

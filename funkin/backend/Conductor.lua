@@ -48,6 +48,21 @@ function Conductor:updateValues()
     rawset(self, "sectionLength", self.crochet * self.timeSignature[1])
 end
 
+local lastChange = {
+    timeSignature = {0, 0},
+    stepTime = 0,
+    songTime = 0,
+    bpm = 0
+}
+function Conductor:get_currentChange()
+    for _, change in pairs(self.bpmChangeMap) do
+        if self.songPosition >= change.songTime then
+            lastChange = change
+        end
+    end
+    return lastChange
+end
+
 function Conductor:set_bpm(v)
     if type(v) ~= "number" then return end
 

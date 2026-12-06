@@ -17,4 +17,9 @@ function CoolUtil.lerpFPS(a, b, t, fps, dt)
     return CoolUtil.lerpDecay(a, b, CoolUtil.lerpPercentageToDecay(t, fps), dt)
 end
 
+function CoolUtil.truncateDecimal(v, p)
+    a = 10 ^ p
+    return math.floor(v * a) / a
+end
+
 return CoolUtil

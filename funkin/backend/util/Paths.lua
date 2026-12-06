@@ -11,7 +11,7 @@ function Paths.getPath(file, type, folders)
     folders = folders or {"addons", "mods", "assets"}
 
     local name = ""
-    for _, folder in ipairs({"addons", "mods", "assets"}) do
+    for _, folder in ipairs(folders) do
         name = folder .. "/" .. (folder ~= "assets" and ("insert mod here") .. "/" or "") .. file
         if love.filesystem.getInfo((love.filesystem.isFused() and "root/" or "") .. name, type) ~= nil then
             return name
@@ -31,25 +31,25 @@ end
 function Paths.image(key, folders)
     local file = Paths.getPath("images/" .. key .. ".png", "file", folders)
     if file ~= nil then
-        Paths.loadedAssets.images[key] = Paths.loadedAssets.images[key] or love.graphics.newImage(key)
-        return Paths.loadedAssets.images[key]
+        Paths.loadedAssets.images[key] = Paths.loadedAssets.images[key] or love.graphics.newImage(file)
     end
+    return Paths.loadedAssets.images[key]
 end
 
 function Paths.sound(key, folders)
     local file = Paths.getPath("sounds/" .. key .. ".ogg", "file", folders)
     if file ~= nil then
-        Paths.loadedAssets.sounds[key] = Paths.loadedAssets.sounds[key] or love.audio.newSource(key, "stream")
-        return Paths.loadedAssets.sounds[key]
+        Paths.loadedAssets.sounds[key] = Paths.loadedAssets.sounds[key] or love.audio.newSource(file, "stream")
     end
+    return Paths.loadedAssets.sounds[key]
 end
 
 function Paths.music(key, folders)
     local file = Paths.getPath("music/" .. key .. ".ogg", "file", folders)
     if file ~= nil then
-        Paths.loadedAssets.music[key] = Paths.loadedAssets.music[key] or love.audio.newSource(key, "stream")
-        return Paths.loadedAssets.music[key]
+        Paths.loadedAssets.music[key] = Paths.loadedAssets.music[key] or love.audio.newSource(file, "stream")
     end
+    return Paths.loadedAssets.music[key]
 end
 
 function Paths.clear()
@@ -57,8 +57,8 @@ function Paths.clear()
         for k, v in pairs(Paths.loadedAssets[p]) do
             v:release()
         end
+        Paths.loadedAssets[p] = {}
     end
-    collectgarbage("collect")
 end
 
 return Paths

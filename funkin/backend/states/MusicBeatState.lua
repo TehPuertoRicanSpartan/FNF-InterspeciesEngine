@@ -18,11 +18,11 @@ function MusicBeatState:update(dt)
     local oldBeat = self.curBeat
     local oldSection = self.curSection
 
-    if self.currentChange.bpm > 0 then
-        self.conductor.bpm = self.currentChange.bpm
+    if self.conductor.currentChange.bpm > 0 then
+        self.conductor.bpm = self.conductor.currentChange.bpm
     end
-    if self.currentChange.sig ~= nil then
-        self.conductor.timeSignature = self.currentChange.timeSignature
+    if self.conductor.currentChange.sig ~= nil then
+        self.conductor.timeSignature = self.conductor.currentChange.timeSignature
     end
 
     -- Conductor's set_bpm and set_timeSignature doesn't work for some reason
@@ -41,33 +41,18 @@ end
 
 local floor = math.floor
 function MusicBeatState:updateSection()
-    self.curDecSection = ((self.currentChange.stepTime / 4) / self.conductor.timeSignature[1]) + ((self.conductor.songPosition - self.currentChange.songTime) / self.conductor.sectionLength)
+    self.curDecSection = ((self.conductor.currentChange.stepTime / 4) / self.conductor.timeSignature[1]) + ((self.conductor.songPosition - self.conductor.currentChange.songTime) / self.conductor.sectionLength)
     self.curSection = floor(self.curDecSection)
 end
 
 function MusicBeatState:updateBeat()
-    self.curDecBeat = (self.currentChange.stepTime / 4) + ((self.conductor.songPosition - self.currentChange.songTime) / self.conductor.crochet)
+    self.curDecBeat = (self.conductor.currentChange.stepTime / 4) + ((self.conductor.songPosition - self.conductor.currentChange.songTime) / self.conductor.crochet)
     self.curBeat = floor(self.curDecBeat)
 end
 
 function MusicBeatState:updateStep()
-    self.curDecStep = self.currentChange.stepTime + ((self.conductor.songPosition - self.currentChange.songTime) / self.conductor.stepCrochet)
+    self.curDecStep = self.conductor.currentChange.stepTime + ((self.conductor.songPosition - self.conductor.currentChange.songTime) / self.conductor.stepCrochet)
     self.curStep = floor(self.curDecStep)
-end
-
-local lastChange = {
-    timeSignature = {0, 0},
-    stepTime = 0,
-    songTime = 0,
-    bpm = 0
-}
-function MusicBeatState:get_currentChange()
-    for _, change in pairs(self.conductor.bpmChangeMap) do
-        if self.conductor.songPosition >= change.songTime then
-            lastChange = change
-        end
-    end
-    return lastChange
 end
 
 function MusicBeatState:stepHit() end

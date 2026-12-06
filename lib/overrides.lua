@@ -21,7 +21,7 @@ table.indexOf = function(t, x, from)
     if from then
         from_t = t
         for i = 1, from do
-            t[i] = nil
+            from_t[i] = nil
         end
     end
     for i, v in pairs(from_t or t) do

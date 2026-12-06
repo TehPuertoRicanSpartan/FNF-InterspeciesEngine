@@ -4,8 +4,8 @@ local FlxG = require "interspecies-flixel.FlxG"
 local FlxGame = class("FlxGame")
 
 local function switchState(state)
+    FlxG.state = state
     Gamestate.switch(state)
-    FlxG.state = Gamestate.current()
 end
 
 function FlxGame:init(w, h, state)
@@ -18,7 +18,7 @@ function FlxGame:init(w, h, state)
 end
 
 FlxG.switchState = function(state)
-    if Gamestate.current():switchTo(state) then
+    if FlxG.state:switchTo(state) then
         switchState(state)
     end
 end
