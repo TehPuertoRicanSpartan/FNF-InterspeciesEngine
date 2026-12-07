@@ -11,7 +11,7 @@ function ScriptConsole:init()
     self.__canvas = love.graphics.newCanvas(1280, 720)
     self.__canvas:setFilter("nearest")
 
-    self.gap = 10
+    self.gap = 8
     self.visible = false
 
     self.lines = {}
