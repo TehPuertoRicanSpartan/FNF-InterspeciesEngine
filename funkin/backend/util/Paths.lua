@@ -1,5 +1,8 @@
 local Paths = {}
 
+Paths.modFolder = ""
+Paths.addons = {}
+
 Paths.loadedAssets = {
     persistent = {},
     images = {},
@@ -12,7 +15,7 @@ function Paths.getPath(file, type, folders)
 
     local name = ""
     for _, folder in ipairs(folders) do
-        name = folder .. "/" .. (folder ~= "assets" and ("insert mod here") .. "/" or "") .. file
+        name = folder .. "/" .. (folder ~= "assets" and (Paths.modFolder .. "/") or "") .. file
         if love.filesystem.getInfo((love.filesystem.isFused() and "root/" or "") .. name, type) ~= nil then
             return name
         end

@@ -1,5 +1,4 @@
 local FlxG = require "interspecies-flixel.FlxG"
-local Paths = require "funkin.backend.util.Paths"
 
 local Script = class("Script")
 
@@ -16,10 +15,12 @@ function Script:init(file, autoExecute)
         local l = (i and i.currentline > 0) and i.currentline or "?"
 
         local args = {...}
-        for j = 1, select("#", ...) do
-            args[j] = tostring(args[j])
+        for _, v in ipairs(args) do
+            v = tostring(v)
         end
-        print(file .. ":" .. l .. ": " .. table.concat(args, "\t"))
+
+        local msg = file .. ":" .. l .. ": " .. table.concat(args, "\t")
+        funkin.scriptConsole:print(msg)
     end
     self.env.modrequire = function(p)
         local filename = p:gsub("%.", "/")

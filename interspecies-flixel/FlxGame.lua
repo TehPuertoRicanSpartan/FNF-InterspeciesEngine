@@ -15,6 +15,8 @@ function FlxGame:init(w, h, state)
 
     Gamestate.registerEvents({})
     switchState(state)
+
+    self.children = {}
 end
 
 FlxG.switchState = function(state)
@@ -48,6 +50,9 @@ function FlxGame:draw()
 
         love.graphics.clear(0, 0, 0)
         Gamestate.draw()
+        for _, child in ipairs(self.children) do
+            if child.draw then child:draw() end
+        end
     love.graphics.pop()
     if self.enableScissor then love.graphics.setScissor() end -- popping doesn't work with scissor inside push, so this is needed for shit outside the game, like fps counters
 end

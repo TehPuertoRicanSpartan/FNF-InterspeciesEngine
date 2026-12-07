@@ -1,6 +1,5 @@
 local MusicBeatState = require "funkin.backend.states.MusicBeatState"
 local FlxG = require "interspecies-flixel.FlxG"
-local Paths = require "funkin.backend.util.Paths"
 local Script = require "funkin.backend.scripting.Script"
 local CoolUtil = require "funkin.backend.util.CoolUtil"
 local PlaceholderStrumline = require "funkin.gameplay.notes.PlaceholderStrumline"
@@ -62,11 +61,11 @@ end
 function PlayState:draw()
     self.script:call("draw")
 
-    love.graphics.print("bpm: " .. self.conductor.bpm .. "\ncurStep: " .. self.curStep .. " / curBeat: " .. self.curBeat .. " / curSection: " .. self.curSection, 5, 5)
-
-    love.graphics.scale(cameraZoom, cameraZoom)
-    love.graphics.translate(-(FlxG.width / 2) * (cameraZoom - 1), -(FlxG.height / 2) * (cameraZoom - 1))
     love.graphics.push()
+        love.graphics.print("bpm: " .. self.conductor.bpm .. "\ncurStep: " .. self.curStep .. " / curBeat: " .. self.curBeat .. " / curSection: " .. self.curSection, 5, 5)
+
+        love.graphics.scale(cameraZoom, cameraZoom)
+        love.graphics.translate(-(FlxG.width / 2) * (cameraZoom - 1), -(FlxG.height / 2) * (cameraZoom - 1))
         love.graphics.setColor(1, 0, 1)
         self.opponentStrumline:draw()
         love.graphics.setColor(0, 1, 1)

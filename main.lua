@@ -2,7 +2,7 @@ require "lib.overrides"
 
 class = require "lib.30log"
 
-local funkin = require "funkin"
+_G.funkin = require "funkin"
 
 function love.load()
     funkin.load()

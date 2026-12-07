@@ -1,4 +1,3 @@
-local Paths = require "funkin.backend.util.Paths"
 local Script = require "funkin.backend.scripting.Script"
 local FlxGroup = require "interspecies-flixel.group.FlxGroup"
 

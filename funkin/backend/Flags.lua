@@ -11,7 +11,6 @@ Flags.RATINGS = {
 
 function Flags.refresh()
     -- TODO: make this function once mod support is implemented
-    Flags.VERSION = "1.0.0"
 end
 
 return setmetatable({}, {__index = Flags, __newindex = function(t, k, v) print("Flag " .. k .. " cannot be changed") end})

@@ -1,6 +1,6 @@
 local FPSCounter = require "funkin.debug.FPSCounter"
+local ScriptConsole = require "funkin.debug.ScriptConsole"
 local FlxGame = require "interspecies-flixel.FlxGame"
-local FlxColor = require "interspecies-flixel.util.FlxColor"
 
 local PlayState = require "funkin.states.PlayState"
 local ChartParser = require "funkin.backend.chartparser.ChartParser"
@@ -8,7 +8,10 @@ local ChartParser = require "funkin.backend.chartparser.ChartParser"
 local funkin = {}
 
 _G.Flags = require "funkin.backend.Flags"
+_G.Paths = require "funkin.backend.util.Paths"
+
 funkin.fpsCounter = FPSCounter()
+funkin.scriptConsole = ScriptConsole()
 
 local game
 
@@ -23,11 +26,22 @@ function funkin.load()
 	PlayState.SONG = ChartParser.parseSong("monster", "hard")
     game = FlxGame(1280, 720, PlayState())
 	game.enableScissor = (love.system.getOS() ~= "Android" or love.system.getOS() ~= "iOS")
+	table.insert(game.children, funkin.scriptConsole)
 end
 
+local tildePressed = false
 function funkin.update(dt)
     game:update(dt)
     funkin.fpsCounter:update(dt)
+
+	if love.keyboard.isDown("`") and not tildePressed then
+		funkin.scriptConsole.visible = not funkin.scriptConsole.visible
+	end
+	tildePressed = love.keyboard.isDown("`")
+
+	if funkin.scriptConsole.visible then
+		funkin.scriptConsole:update(dt)
+	end
 
     if love.keyboard.isDown("f4") then love.event.push("errorhandler") end
 end

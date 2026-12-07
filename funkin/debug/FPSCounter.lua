@@ -3,16 +3,19 @@ local Paths = require "funkin.backend.util.Paths"
 
 local FPSCounter = class()
 
-local format = "%dfps/%s"
+local memoryPeak = 0
+local format = "%dfps - %s/%s"
 local font = love.graphics.newFont(Paths.getFile("fonts/DOSGothic.ttf"), 16)
 
 function FPSCounter:init()
     self._canvas = love.graphics.newCanvas()
-    self.text = format:format(love.timer.getDelta(), FlxStringUtil.formatBytes(collectgarbage("count") * 1024))
+    memoryPeak = math.max(memoryPeak, collectgarbage("count") * 1024)
+    self.text = format:format(love.timer.getDelta(), FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
 end
 
 function FPSCounter:update(dt)
-    self.text = format:format(love.timer.getFPS(), FlxStringUtil.formatBytes(collectgarbage("count") * 1024))
+    memoryPeak = math.max(memoryPeak, collectgarbage("count") * 1024)
+    self.text = format:format(love.timer.getFPS(), FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
 end
 
 function FPSCounter:reset(text)

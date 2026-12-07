@@ -1,6 +1,5 @@
 local FlxG = require "interspecies-flixel.FlxG"
 local FlxState = require "interspecies-flixel.FlxState"
-local Paths = require "funkin.backend.util.Paths"
 
 local ScriptedState = FlxState:extend()
 
