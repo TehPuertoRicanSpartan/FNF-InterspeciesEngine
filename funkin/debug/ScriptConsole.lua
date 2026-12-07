@@ -30,18 +30,18 @@ function ScriptConsole:update(dt)
         while self.accum >= self.rate do
             self.accum = self.accum - self.rate
             self.firstLine = FlxMath.bound(self.firstLine - 1, 1, math.max(1, #self.lines - self.maxLines + 1))
+            self:reset()
         end
     elseif love.keyboard.isDown("pagedown") then
         self.accum = self.accum + dt
         while self.accum >= self.rate do
             self.accum = self.accum - self.rate
             self.firstLine = FlxMath.bound(self.firstLine + 1, 1, math.max(1, #self.lines - self.maxLines + 1))
+            self:reset()
         end
     else
         self.accum = 0
     end
-
-    self:reset()
 end
 
 function ScriptConsole:print(msg)
