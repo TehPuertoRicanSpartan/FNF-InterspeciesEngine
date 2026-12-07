@@ -1,7 +1,7 @@
 local FlxMath = {}
 
 function FlxMath.roundDecimal(v, p)
-    a = 10 ^ p
+    local a = 10 ^ p
     return math.round(v * a) / a
 end
 

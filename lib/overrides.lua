@@ -17,18 +17,12 @@ string.split = function(inputstr, sep)
 end
 
 table.indexOf = function(t, x, from)
-    local from_t = nil
-    if from then
-        from_t = t
-        for i = 1, from do
-            from_t[i] = nil
-        end
-    end
-    for i, v in pairs(from_t or t) do
-        if v == x then
+    for i = from or 1, #t do
+        if t[i] == x then
             return i
         end
     end
+
     return 0
 end
 

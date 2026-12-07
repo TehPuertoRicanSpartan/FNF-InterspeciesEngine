@@ -19,7 +19,7 @@ function funkin.load()
     if love.filesystem.isFused() then
         love.filesystem.mount(love.filesystem.getSourceBaseDirectory(), "root")
     end
-    for _, file in pairs(love.filesystem.getDirectoryItems(love.filesystem.isFused() and "root/" or "" .. "assets")) do
+    for _, file in pairs(love.filesystem.getDirectoryItems((love.filesystem.isFused() and "root/" or "") .. "assets")) do
         print(file)
     end
 

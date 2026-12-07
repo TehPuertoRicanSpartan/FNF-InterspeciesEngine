@@ -18,7 +18,7 @@ function CoolUtil.lerpFPS(a, b, t, fps, dt)
 end
 
 function CoolUtil.truncateDecimal(v, p)
-    a = 10 ^ p
+    local a = 10 ^ p
     return math.floor(v * a) / a
 end
 
