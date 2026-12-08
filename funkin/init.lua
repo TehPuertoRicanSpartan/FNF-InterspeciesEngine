@@ -35,15 +35,14 @@ function funkin.load()
 	table.insert(game.children, funkin.scriptConsole)
 end
 
-local tildePressed = false
 function funkin.update(dt)
     game:update(dt)
     funkin.fpsCounter:update(dt)
 
-	if love.keyboard.isDown("`") and not tildePressed then
+	local consoleKeyPressed = love.keyboard.isPressed("`", "'")
+	if consoleKeyPressed then
 		funkin.scriptConsole.visible = not funkin.scriptConsole.visible
 	end
-	tildePressed = love.keyboard.isDown("`")
 
 	if funkin.scriptConsole.visible then
 		funkin.scriptConsole:update(dt)

@@ -2,6 +2,8 @@ require "src.overrides.mathOverrides"
 require "src.overrides.stringOverrides"
 require "src.overrides.tableOverrides"
 
+require "src.overrides.love"
+
 _G.switch = function(v, t)
     local f = nil
     for k, _ in pairs(t) do

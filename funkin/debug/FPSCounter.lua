@@ -10,13 +10,16 @@ local font = love.graphics.newFont(Paths.getFile("fonts/DOSGothic.ttf"), 16)
 
 function FPSCounter:init()
     self._canvas = love.graphics.newCanvas()
+    self:updateText(love.timer.getDelta())
+end
+
+function FPSCounter:updateText(dt)
     memoryPeak = math.max(memoryPeak, collectgarbage("count") * 1024)
-    self.text = format:format(love.timer.getDelta(), FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
+    self.text = format:format(dt, FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
 end
 
 function FPSCounter:update(dt)
-    memoryPeak = math.max(memoryPeak, collectgarbage("count") * 1024)
-    self.text = format:format(love.timer.getFPS(), FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
+    self:updateText(dt)
 end
 
 function FPSCounter:reset(text)
