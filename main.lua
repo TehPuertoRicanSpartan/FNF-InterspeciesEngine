@@ -1,10 +1,6 @@
 require "src.overrides.overrides"
-require "src.overrides.mathOverrides"
-require "src.overrides.stringOverrides"
-require "src.overrides.tableOverrides"
 
 _G.class = require "lib.30log"
-
 _G.funkin = require "funkin"
 
 function love.load()

@@ -6,7 +6,7 @@ local FlxState = FlxGroup:extend("FlxState")
 function FlxState:create() end
 
 function FlxState:switchTo(state)
-    return true -- did you change the state succesfully? no, but yes. (B-TODO)
+    return true -- TODO
 end
 
 return FlxState
