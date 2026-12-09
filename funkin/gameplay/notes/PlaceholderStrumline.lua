@@ -311,12 +311,13 @@ end
 ---@param note any
 ---@param nY number
 function PlaceholderStrumline:drawHoldNote(note, nY)
+    love.graphics.setColor(1, 1, 1, 0.5)
+
     local length = note.length
     if length <= 0 then return end
 
     local lane = note.lane - 1
     local length = length * (self.theMultiplierIDontKnowTheNameOfRhythmically * self.scrollSpeed)
-    love.graphics.setColor(1, 1, 1, 0.5)
 
     local x = self.x + (lane * self.spacing)
     local y = math.max(0, self.y + nY)
@@ -335,6 +336,8 @@ end
 ---@param note any
 ---@param nY number
 function PlaceholderStrumline:drawTapNote(note, nY)
+    love.graphics.setColor(1, 1, 1, 1)
+
     local pressed = note.pressed
     if pressed and nY <= 0 then return end
 
@@ -350,8 +353,6 @@ function PlaceholderStrumline:drawTapNote(note, nY)
 end
 
 function PlaceholderStrumline:drawNote(note)
-    love.graphics.setColor(1, 1, 1, 1)
-    
     local time = note.time
     local y = (time - self.songPosition) * (self.theMultiplierIDontKnowTheNameOfRhythmically * self.scrollSpeed)
     if y < FlxG.height then
