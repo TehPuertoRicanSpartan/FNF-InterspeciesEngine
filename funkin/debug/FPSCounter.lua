@@ -4,6 +4,7 @@ local Paths = require "funkin.backend.util.Paths"
 ---@class FunkinFPSCounter : class
 local FPSCounter = class()
 
+local fps = 0
 local memoryPeak = 0
 local format = "%dfps - %s/%s"
 local font = love.graphics.newFont(Paths.getFile("fonts/DOSGothic.ttf"), 16)
@@ -14,8 +15,10 @@ function FPSCounter:init()
 end
 
 function FPSCounter:updateText(dt)
+    fps = 1 / dt
     memoryPeak = math.max(memoryPeak, collectgarbage("count") * 1024)
-    self.text = format:format(dt, FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
+    self.text = nil
+    self.text = format:format(fps, FlxStringUtil.formatBytes(collectgarbage("count") * 1024), FlxStringUtil.formatBytes(memoryPeak))
 end
 
 function FPSCounter:update(dt)
@@ -25,13 +28,13 @@ end
 function FPSCounter:reset(text)
     love.graphics.setCanvas(self._canvas)
     love.graphics.clear()
+    love.graphics.push()
+        love.graphics.setColor(0, 0, 0, 1)
+        love.graphics.rectangle("fill", 0, 0, font:getWidth(text) + 6, font:getHeight() - 2)
 
-    love.graphics.setColor(0, 0, 0, 1)
-    love.graphics.rectangle("fill", 0, 0, font:getWidth(text) + 6, font:getHeight() - 2)
-
-    love.graphics.setColor(1, 1, 1, 1)
-    love.graphics.print(text, font, 3, 0)
-
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.print(text, font, 3, 0)
+    love.graphics.pop()
     love.graphics.setCanvas()
 end
 
