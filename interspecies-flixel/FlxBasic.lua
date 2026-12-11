@@ -1,6 +1,12 @@
+---@class FlxBasic : class
 local FlxBasic = class("FlxBasic")
 
+local idEnumerator = 0
+
 function FlxBasic:init()
+    self.ID = idEnumerator
+    idEnumerator = idEnumerator + 1
+
     self.active = true
     self.visible = true
     self.alive = true

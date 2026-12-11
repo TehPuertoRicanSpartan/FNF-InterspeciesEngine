@@ -1,3 +1,4 @@
+---@diagnostic disable: lowercase-global
 local FlxG = require "interspecies-flixel.FlxG"
 
 function create()

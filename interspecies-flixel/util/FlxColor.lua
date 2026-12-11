@@ -1,5 +1,22 @@
 local bit = require "bit"
 
+---@class FlxColor
+---@field TRANSPARENT table
+---@field WHITE table
+---@field GRAY table
+---@field BLACK table
+---
+---@field GREEN table
+---@field LIME table
+---@field YELLOW table
+---@field ORANGE table
+---@field RED table
+---@field PURPLE table
+---@field BLUE table
+---@field BROWN table
+---@field PINK table
+---@field MAGENTA table
+---@field CYAN table
 local FlxColor = {}
 
 local colors = {

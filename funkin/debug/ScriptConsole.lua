@@ -2,6 +2,7 @@
 local Paths = require "funkin.backend.util.Paths"
 local FlxMath = require "interspecies-flixel.math.FlxMath"
 
+---@class FunkinScriptConsole : class
 local ScriptConsole = class()
 
 local font = love.graphics.newFont(Paths.getFile("fonts/DOSGothic.ttf"), 16)

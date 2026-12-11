@@ -23,7 +23,15 @@ function PlayState:create()
     self.playerStrumline = PlaceholderStrumline(PlayState.SONG, "player")
 
     self.opponentStrumline.x = 96
+    self.opponentStrumline.keys = {}
+    self.opponentStrumline.mustHit = false
+
     self.playerStrumline.x = (FlxG.width / 2) + 96
+
+    self.strumLines = {
+        self.playerStrumline,
+        self.opponentStrumline
+    }
 
     PlayState.super.create()
     self.script:call("createPost")
@@ -32,6 +40,10 @@ end
 local cameraZoom = 1
 
 function PlayState:update(dt)
+    for _, strumLine in pairs(self.strumLines) do
+        strumLine:update(dt)
+    end
+
     if love.keyboard.isDown("space") then
         FlxG.switchState(require "funkin.states.TestState")
     end
@@ -53,6 +65,15 @@ function PlayState:update(dt)
 
     cameraZoom = CoolUtil.lerpFPS(1, cameraZoom, 0.95, 60, dt)
 
+    self.missesText = "Misses:"
+    self.font = love.graphics.getFont()
+    self.missesWidth = self.font:getWidth(self.missesText)
+
+    self.missesX = 540
+    self.missesY = 640
+
+    self.drawMissesX = self.missesX + self.missesWidth
+
     PlayState.super.update(self, dt)
 
     self.script:call("updatePost", dt)
@@ -70,6 +91,9 @@ function PlayState:draw()
         self.opponentStrumline:draw()
         love.graphics.setColor(0, 1, 1)
         self.playerStrumline:draw()
+        love.graphics.setColor(1, 1, 1)
+        love.graphics.print(self.missesText, self.missesX, self.missesY)
+        love.graphics.print(self.playerStrumline.misses, self.drawMissesX, self.missesY)
     love.graphics.pop()
 
     self.script:call("drawPost")

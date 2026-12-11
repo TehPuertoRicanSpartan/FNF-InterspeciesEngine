@@ -1,5 +1,6 @@
 local FlxG = require "interspecies-flixel.FlxG"
 
+---@class FunkinScript : class
 local Script = class("Script")
 
 Script.__loadedSoftcodedModules = {}
